@@ -1,4 +1,3 @@
-"""Генетический алгоритм с вещественным кодированием и базовая случайная выборка."""
 from __future__ import annotations
 
 import time
@@ -54,7 +53,9 @@ class RunResult:
     restarts: int = 0
 
 
-def run_ga(problem: Problem, cfg: GAConfig, seed: int, snapshot_gens: tuple[int, ...] = ()) -> RunResult:
+def run_ga(
+    problem: Problem, cfg: GAConfig, seed: int, snapshot_gens: tuple[int, ...] = ()
+) -> RunResult:
     rng = np.random.default_rng(seed)
     d = problem.dim
     lo, hi = problem.lo, problem.hi
@@ -63,7 +64,6 @@ def run_ga(problem: Problem, cfg: GAConfig, seed: int, snapshot_gens: tuple[int,
     repair = op.reflect_bounds if cfg.bounds == "reflect" else op.clip_bounds
     f = problem.func
     t0 = time.perf_counter()
-
 
     pop = lo + rng.random((cfg.pop_size, d)) * span
     fit = f(pop)
@@ -94,7 +94,6 @@ def run_ga(problem: Problem, cfg: GAConfig, seed: int, snapshot_gens: tuple[int,
         n_child = min(cfg.pop_size - cfg.elite, cfg.max_evals - evals)
         n_pairs = (n_child + 1) // 2
 
-
         if cfg.selection == "tournament":
             parents = op.tournament_selection(fit, 2 * n_pairs, cfg.tournament_k, rng)
         elif cfg.selection == "rank":
@@ -103,7 +102,6 @@ def run_ga(problem: Problem, cfg: GAConfig, seed: int, snapshot_gens: tuple[int,
             raise ValueError(cfg.selection)
         i1, i2 = parents[0::2], parents[1::2]
         p1, p2 = pop[i1], pop[i2]
-
 
         if cfg.crossover == "blx":
             c1, c2 = op.blx_alpha(p1, p2, cfg.blx_alpha, rng)
@@ -119,14 +117,11 @@ def run_ga(problem: Problem, cfg: GAConfig, seed: int, snapshot_gens: tuple[int,
         children = np.vstack([c1, c2])[:n_child]
         ref_parent_f = np.concatenate([fit[i1], fit[i2]])[:n_child]
 
-
         children, mutated = op.gaussian_mutation(children, pm, sigma, span, rng)
         children = repair(children, lo, hi)
 
-
         child_fit = f(children)
         evals += n_child
-
 
         if cfg.sigma_adapt == "one_fifth" and mutated.any():
             success = np.mean(child_fit[mutated] < ref_parent_f[mutated])
@@ -135,7 +130,6 @@ def run_ga(problem: Problem, cfg: GAConfig, seed: int, snapshot_gens: tuple[int,
             elif success < cfg.target_success:
                 sigma *= cfg.adapt_factor
             sigma = float(np.clip(sigma, cfg.sigma_min, cfg.sigma_max))
-
 
         order = np.argsort(fit)
         n_keep = cfg.pop_size - n_child
@@ -146,7 +140,6 @@ def run_ga(problem: Problem, cfg: GAConfig, seed: int, snapshot_gens: tuple[int,
         i = int(np.argmin(fit))
         if fit[i] < best_f:
             best_f, best_x = float(fit[i]), pop[i].copy()
-
 
         if cfg.restart_patience is not None:
             if best_f < ref_f * (1.0 - cfg.restart_tol):
@@ -181,8 +174,9 @@ def run_ga(problem: Problem, cfg: GAConfig, seed: int, snapshot_gens: tuple[int,
     )
 
 
-def run_random_search(problem: Problem, max_evals: int, seed: int, batch: int = 100) -> RunResult:
-    """Базовая случайная выборка: равномерные точки в области, тот же бюджет вычислений."""
+def run_random_search(
+    problem: Problem, max_evals: int, seed: int, batch: int = 100
+) -> RunResult:
     rng = np.random.default_rng(seed)
     lo, hi = problem.lo, problem.hi
     t0 = time.perf_counter()
@@ -199,5 +193,15 @@ def run_random_search(problem: Problem, max_evals: int, seed: int, batch: int = 
         he.append(evals)
         hb.append(best_f)
     empty = np.array([])
-    return RunResult(best_x, best_f, evals, time.perf_counter() - t0,
-                     np.array(he), np.array(hb), empty, empty, empty, empty)
+    return RunResult(
+        best_x,
+        best_f,
+        evals,
+        time.perf_counter() - t0,
+        np.array(he),
+        np.array(hb),
+        empty,
+        empty,
+        empty,
+        empty,
+    )

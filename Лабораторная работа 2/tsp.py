@@ -32,13 +32,17 @@ class TSP:
         object.__setattr__(self, "_city_set", frozenset(cities))
 
     def is_valid(self, chromosome: Chromosome) -> bool:
-        return (len(chromosome) == len(self.cities)
-                and all(type(city) is int for city in chromosome)
-                and self._city_set == set(chromosome))
+        return (
+            len(chromosome) == len(self.cities)
+            and all(type(city) is int for city in chromosome)
+            and self._city_set == set(chromosome)
+        )
 
     def length(self, chromosome: Chromosome) -> float:
         if not self.is_valid(chromosome):
-            raise ValueError("Хромосома должна содержать каждый город, кроме стартового, ровно один раз")
+            raise ValueError(
+                "Хромосома должна содержать каждый город, кроме стартового, ровно один раз"
+            )
         route = (0, *chromosome, 0)
         return fsum(self.distances[a][b] for a, b in zip(route, route[1:]))
 
@@ -50,7 +54,9 @@ def route_ids(chromosome: Chromosome) -> tuple[int, ...]:
 def generate_points(num_cities: int, seed: int) -> tuple[Point, ...]:
     if not 15 <= num_cities <= 25:
         raise ValueError("Для варианта 11 требуется от 15 до 25 городов")
-    return tuple(divmod(cell, 100) for cell in Random(seed).sample(range(10_000), num_cities))
+    return tuple(
+        divmod(cell, 100) for cell in Random(seed).sample(range(10_000), num_cities)
+    )
 
 
 def write_cities(path: Path, points: tuple[Point, ...]) -> None:
@@ -91,8 +97,10 @@ def held_karp(problem: TSP) -> tuple[float, Chromosome]:
     def remaining(city: int, mask: int) -> float:
         if mask == 0:
             return distances[city][0]
-        return min(distances[city][other] + remaining(other, mask ^ bit)
-                   for other, bit in available(mask))
+        return min(
+            distances[city][other] + remaining(other, mask ^ bit)
+            for other, bit in available(mask)
+        )
 
     mask = (1 << len(problem.cities)) - 1
     city = 0
@@ -100,7 +108,9 @@ def held_karp(problem: TSP) -> tuple[float, Chromosome]:
     while mask:
         next_city, bit = min(
             available(mask),
-            key=lambda move: distances[city][move[0]] + remaining(move[0], mask ^ move[1]),
+            key=lambda move: (
+                distances[city][move[0]] + remaining(move[0], mask ^ move[1])
+            ),
         )
         tour.append(next_city)
         city = next_city

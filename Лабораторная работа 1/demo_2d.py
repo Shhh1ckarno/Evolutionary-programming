@@ -1,8 +1,3 @@
-"""Демонстрация сходимости ГА на двумерной версии функции (только для иллюстрации).
-
-    python demo_2d.py --seed 3
-    python demo_2d.py --seed 3 --animate
-"""
 from __future__ import annotations
 
 import argparse
@@ -44,7 +39,9 @@ def main():
         def update(k):
             P = r.snapshots[k]
             sc.set_offsets(P)
-            title.set_text(f"поколение {k}, лучшее f = {r.hist_best[k]:.2e}, σ = {r.hist_sigma[k]:.1e}")
+            title.set_text(
+                f"поколение {k}, лучшее f = {r.hist_best[k]:.2e}, σ = {r.hist_sigma[k]:.1e}"
+            )
             return sc, title
 
         _ = anim.FuncAnimation(fig, update, frames=gens, interval=250, repeat=True)
@@ -60,7 +57,9 @@ def main():
         ax.set_title(f"поколение {k}: лучшее f = {r.hist_best[k]:.1e}")
         ax.set_xlim(problem.lower, problem.upper)
         ax.set_ylim(problem.lower, problem.upper)
-    fig.suptitle(f"{problem.name}, d = 2 (демонстрация), μ = {args.pop}, seed = {args.seed}")
+    fig.suptitle(
+        f"{problem.name}, d = 2 (демонстрация), μ = {args.pop}, seed = {args.seed}"
+    )
     fig.tight_layout()
     args.out.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(args.out, dpi=130)

@@ -2,7 +2,14 @@ import argparse
 from pathlib import Path
 
 from algorithm import METHODS, run
-from tsp import CITY_FILE, DATA_SEED, generate_points, load_cities, route_ids, write_cities
+from tsp import (
+    CITY_FILE,
+    DATA_SEED,
+    generate_points,
+    load_cities,
+    route_ids,
+    write_cities,
+)
 
 
 def main():

@@ -14,7 +14,9 @@ def order_crossover(first: Chromosome, second: Chromosome, rng: Random) -> Chrom
 
 
 def one_point_with_repair(
-    first: Chromosome, second: Chromosome, rng: Random,
+    first: Chromosome,
+    second: Chromosome,
+    rng: Random,
 ) -> tuple[Chromosome, bool]:
     cut = rng.randrange(1, len(first))
     child = first[:cut] + second[cut:]
@@ -33,7 +35,9 @@ def one_point_with_repair(
 
 def invert(chromosome: Chromosome, rng: Random) -> Chromosome:
     left, right = sorted(rng.sample(range(len(chromosome)), 2))
-    return chromosome[:left] + chromosome[left:right + 1][::-1] + chromosome[right + 1:]
+    return (
+        chromosome[:left] + chromosome[left : right + 1][::-1] + chromosome[right + 1 :]
+    )
 
 
 def swap(chromosome: Chromosome, rng: Random) -> Chromosome:

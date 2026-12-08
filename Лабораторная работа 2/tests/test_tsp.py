@@ -9,7 +9,15 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from algorithm import BASE, METHODS, run
 from operators import invert, one_point_with_repair, order_crossover, swap
-from tsp import CITY_FILE, DATA_SEED, TSP, generate_points, held_karp, load_cities, route_ids
+from tsp import (
+    CITY_FILE,
+    DATA_SEED,
+    TSP,
+    generate_points,
+    held_karp,
+    load_cities,
+    route_ids,
+)
 
 
 class ProblemTests(unittest.TestCase):
@@ -55,8 +63,12 @@ class OperatorTests(unittest.TestCase):
         for _ in range(100):
             first = tuple(rng.sample(cities, len(cities)))
             second = tuple(rng.sample(cities, len(cities)))
-            for tour in (order_crossover(first, second, rng), one_point_with_repair(first, second, rng)[0],
-                         invert(first, rng), swap(first, rng)):
+            for tour in (
+                order_crossover(first, second, rng),
+                one_point_with_repair(first, second, rng)[0],
+                invert(first, rng),
+                swap(first, rng),
+            ):
                 self.assertEqual(sorted(tour), list(cities))
 
 
@@ -70,7 +82,9 @@ class RunTests(unittest.TestCase):
                 self.assertEqual(first.evaluations, 337)
                 self.assertEqual(first.history, second.history)
                 self.assertEqual(first.best_tour, second.best_tour)
-                self.assertTrue(all(a >= b for a, b in zip(first.history, first.history[1:])))
+                self.assertTrue(
+                    all(a >= b for a, b in zip(first.history, first.history[1:]))
+                )
                 self.assertEqual(problem.length(first.best_tour), first.best_length)
 
     def test_ga_cannot_start_if_initialization_exceeds_budget(self):

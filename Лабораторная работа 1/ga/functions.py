@@ -1,8 +1,3 @@
-"""Тестовые функции лабораторной работы № 1 и вычисление индивидуального варианта.
-
-Все функции векторизованы: принимают массив формы (n, d) (популяция)
-или (d,) (одна точка) и возвращают массив значений формы (n,) или скаляр.
-"""
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -25,7 +20,6 @@ def _wrap(fn: Callable[[np.ndarray], np.ndarray]) -> Callable[[np.ndarray], np.n
         return float(y[0]) if single else y
 
     inner.__name__ = fn.__name__
-    inner.__doc__ = fn.__doc__
     return inner
 
 
@@ -40,7 +34,9 @@ def sphere(x):
 
 @_wrap
 def rosenbrock(x):
-    return np.sum(100.0 * (x[:, 1:] - x[:, :-1] ** 2) ** 2 + (x[:, :-1] - 1.0) ** 2, axis=1)
+    return np.sum(
+        100.0 * (x[:, 1:] - x[:, :-1] ** 2) ** 2 + (x[:, :-1] - 1.0) ** 2, axis=1
+    )
 
 
 @_wrap
@@ -60,7 +56,11 @@ def ackley(x):
 @_wrap
 def griewank(x):
     d = x.shape[1]
-    return 1.0 + np.sum(x**2, axis=1) / 4000.0 - np.prod(np.cos(x / np.sqrt(_idx(d))), axis=1)
+    return (
+        1.0
+        + np.sum(x**2, axis=1) / 4000.0
+        - np.prod(np.cos(x / np.sqrt(_idx(d))), axis=1)
+    )
 
 
 @_wrap
@@ -102,7 +102,6 @@ def michalewicz(x):
 
 @_wrap
 def alpine1(x):
-    """Функция Альпина № 1: f(x) = sum |x_i sin(x_i) + 0.1 x_i|, x_i in [-10, 10]."""
     return np.sum(np.abs(x * np.sin(x) + 0.1 * x), axis=1)
 
 
@@ -198,7 +197,13 @@ VARIANTS: dict[int, tuple] = {
     11: ("Альпина № 1", alpine1, -10.0, 10.0, lambda d: 0.0),
     12: ("Цин", qing, -500.0, 500.0, lambda d: 0.0),
     13: ("Саломон", salomon, -100.0, 100.0, lambda d: 0.0),
-    14: ("Стыблинский—Танг", styblinski_tang, -5.0, 5.0, lambda d: -39.16616570377142 * d),
+    14: (
+        "Стыблинский—Танг",
+        styblinski_tang,
+        -5.0,
+        5.0,
+        lambda d: -39.16616570377142 * d,
+    ),
     15: ("Сумма квадратов", sum_squares, -10.0, 10.0, lambda d: 0.0),
     16: ("Изогнутая сигара", bent_cigar, -100.0, 100.0, lambda d: 0.0),
     17: ("Различные степени", different_powers, -1.0, 1.0, lambda d: 0.0),
@@ -209,12 +214,10 @@ VARIANTS: dict[int, tuple] = {
 
 
 def variant_number(n: int, q: int, y: int = 26) -> int:
-    """V = 1 + ((17N + 7Q + Y) mod 20)."""
     return 1 + ((17 * n + 7 * q + y) % 20)
 
 
 def variant_dim(v: int) -> int:
-    """d = 5 + (V mod 6)."""
     return 5 + (v % 6)
 
 

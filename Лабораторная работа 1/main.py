@@ -1,9 +1,3 @@
-"""Одиночный запуск ГА для индивидуального варианта.
-
-Пример:
-    python main.py --N 1 --Q 1 --seed 7
-    python main.py --seed 7 --selection rank --crossover sbx --pop 50 --budget 20000
-"""
 from __future__ import annotations
 
 import argparse
@@ -14,7 +8,16 @@ from ga import GAConfig, make_problem, run_ga, run_random_search, variant_number
 
 
 def main():
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap = argparse.ArgumentParser(
+        description=(
+            "Одиночный запуск ГА для индивидуального варианта.\n"
+            "\n"
+            "Пример:\n"
+            "    python main.py --N 1 --Q 1 --seed 7\n"
+            "    python main.py --seed 7 --selection rank --crossover sbx --pop 50 --budget 20000\n"
+        ),
+        formatter_class=argparse.RawDescriptionHelpFormatter,
+    )
     ap.add_argument("--N", type=int, default=1)
     ap.add_argument("--Q", type=int, default=1)
     ap.add_argument("--Y", type=int, default=26)
@@ -31,9 +34,17 @@ def main():
     args = ap.parse_args()
 
     problem = make_problem(variant_number(args.N, args.Q, args.Y))
-    cfg = GAConfig(pop_size=args.pop, max_evals=args.budget, selection=args.selection,
-                   crossover=args.crossover, pc=args.pc, pm=args.pm, sigma0=args.sigma0,
-                   sigma_adapt=args.sigma_adapt, bounds=args.bounds)
+    cfg = GAConfig(
+        pop_size=args.pop,
+        max_evals=args.budget,
+        selection=args.selection,
+        crossover=args.crossover,
+        pc=args.pc,
+        pm=args.pm,
+        sigma0=args.sigma0,
+        sigma_adapt=args.sigma_adapt,
+        bounds=args.bounds,
+    )
     print(f"V={problem.variant}: {problem.name}, d={problem.dim}, f*={problem.f_opt}")
     print(cfg)
     r = run_ga(problem, cfg, args.seed)

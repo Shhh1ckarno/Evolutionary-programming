@@ -19,12 +19,19 @@ class GAConfig:
 
     def __post_init__(self):
         if not 1 <= self.elite < self.pop_size:
-            raise ValueError("Размер элиты должен быть от 1 до размера популяции минус 1")
+            raise ValueError(
+                "Размер элиты должен быть от 1 до размера популяции минус 1"
+            )
         if not 2 <= self.tournament_size <= self.pop_size:
             raise ValueError("Размер турнира должен быть от 2 до размера популяции")
-        if not all(0 <= p <= 1 for p in (self.crossover_probability, self.mutation_probability)):
+        if not all(
+            0 <= p <= 1 for p in (self.crossover_probability, self.mutation_probability)
+        ):
             raise ValueError("Вероятности операторов должны быть в диапазоне от 0 до 1")
-        if self.crossover not in ("ox", "repair") or self.mutation not in ("invert", "swap"):
+        if self.crossover not in ("ox", "repair") or self.mutation not in (
+            "invert",
+            "swap",
+        ):
             raise ValueError("Неизвестный генетический оператор")
 
 
@@ -87,7 +94,7 @@ def run(problem: TSP, config: GAConfig | None, budget: int, seed: int) -> RunRes
 
     while len(history) < budget:
         num_children = min(config.pop_size - config.elite, budget - len(history))
-        kept = sorted(population)[:config.pop_size - num_children]
+        kept = sorted(population)[: config.pop_size - num_children]
         offspring = []
         for _ in range(num_children):
             first = parent()
@@ -105,4 +112,6 @@ def run(problem: TSP, config: GAConfig | None, budget: int, seed: int) -> RunRes
             offspring.append(evaluate(tour))
         population = kept + offspring
 
-    return RunResult(best_tour, best_length, history, perf_counter() - started, crossovers, repairs)
+    return RunResult(
+        best_tour, best_length, history, perf_counter() - started, crossovers, repairs
+    )
