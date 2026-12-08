@@ -1,0 +1,131 @@
+{
+  "variant": {
+    "N": 1,
+    "Q": 1,
+    "Y": 26,
+    "V": 11
+  },
+  "cities_file": "cities.csv",
+  "cities_sha256": "f19b384f1ae6c50fbed6470d4e26b45c77f8226445ec89ca342959fb0d3361c0",
+  "city_count": 15,
+  "data_seed": 10101,
+  "distance": "euclidean",
+  "budget": 5000,
+  "seeds": [
+    2026,
+    2027,
+    2028,
+    2029,
+    2030,
+    2031,
+    2032,
+    2033,
+    2034,
+    2035,
+    2036,
+    2037,
+    2038,
+    2039,
+    2040,
+    2041,
+    2042,
+    2043,
+    2044,
+    2045,
+    2046,
+    2047,
+    2048,
+    2049,
+    2050,
+    2051,
+    2052,
+    2053,
+    2054,
+    2055
+  ],
+  "methods": {
+    "ox_invert": {
+      "pop_size": 60,
+      "elite": 2,
+      "tournament_size": 3,
+      "crossover_probability": 0.9,
+      "mutation_probability": 0.35,
+      "crossover": "ox",
+      "mutation": "invert"
+    },
+    "repair_invert": {
+      "pop_size": 60,
+      "elite": 2,
+      "tournament_size": 3,
+      "crossover_probability": 0.9,
+      "mutation_probability": 0.35,
+      "crossover": "repair",
+      "mutation": "invert"
+    },
+    "ox_swap": {
+      "pop_size": 60,
+      "elite": 2,
+      "tournament_size": 3,
+      "crossover_probability": 0.9,
+      "mutation_probability": 0.35,
+      "crossover": "ox",
+      "mutation": "swap"
+    },
+    "repair_swap": {
+      "pop_size": 60,
+      "elite": 2,
+      "tournament_size": 3,
+      "crossover_probability": 0.9,
+      "mutation_probability": 0.35,
+      "crossover": "repair",
+      "mutation": "swap"
+    },
+    "random": null
+  },
+  "exact": {
+    "method": "held_karp",
+    "length": 311.65383044353325,
+    "route": [
+      1,
+      6,
+      14,
+      7,
+      15,
+      12,
+      4,
+      5,
+      11,
+      9,
+      2,
+      8,
+      13,
+      3,
+      10,
+      1
+    ],
+    "tolerance": 1e-09
+  },
+  "best_ga": {
+    "method": "ox_invert",
+    "seed": 2026,
+    "length": 311.65383044353325,
+    "route": [
+      1,
+      6,
+      14,
+      7,
+      15,
+      12,
+      4,
+      5,
+      11,
+      9,
+      2,
+      8,
+      13,
+      3,
+      10,
+      1
+    ]
+  }
+}
