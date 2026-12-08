@@ -40,15 +40,15 @@
 Нужна conda (Miniconda или Anaconda).
 
 ```bash
-conda activate Dushkin                                     # окружение уже создано
+conda activate evolutionary-ga                                     # окружение уже создано
 conda install -y python=3.12 numpy matplotlib pandas       # если окружение пустое
 ```
 
 Если окружения нет:
 
 ```bash
-conda create -y -n Dushkin python=3.12 numpy matplotlib pandas
-conda activate Dushkin
+conda create -y -n evolutionary-ga python=3.12 numpy matplotlib pandas
+conda activate evolutionary-ga
 ```
 
 Проверенные версии: Python 3.12, numpy 2.x, pandas 2.x, matplotlib 3.x.
@@ -59,7 +59,7 @@ conda activate Dushkin
 
 ```bash
 cd "Лабораторная работа 1"
-conda activate Dushkin
+conda activate evolutionary-ga
 ```
 
 ### 3.1 Полная серия экспериментов (основной сценарий)
